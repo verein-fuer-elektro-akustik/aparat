@@ -49,8 +49,8 @@ function syncCamera() {
 }
 
 const midi = new Midi({
-  inSelect: $('midiIn'),
-  outSelect: $('midiOut'),
+  inList: $('midiIn'),
+  outList: $('midiOut'),
   onMessage: onMidiMessage,
 });
 
@@ -718,7 +718,7 @@ ctx.addEventListener('contextmenu', (e) => e.preventDefault());
 const appRoot = new URL('.', document.baseURI);
 
 function currentPatch() {
-  return { ...top.toJSON(), midi: { in: midi.inName, out: midi.outName } };
+  return { ...top.toJSON(), midi: midi.ports };
 }
 
 // Loading is one undoable step, so an accidental "new" can be taken back.
@@ -1618,6 +1618,11 @@ function playKey(e) {
 
 window.addEventListener('keyup', (e) => top.keyUp(e.code));
 window.addEventListener('blur', () => top.releaseKeys());
+
+// audio and midi go on while the window is in the background; should the
+// browser have paused the audio there, it starts again once the page is back
+window.addEventListener('focus', () => audio.wake());
+document.addEventListener('visibilitychange', () => audio.wake());
 
 // touch: a long press is a right-click (browsers without a context menu on
 // touch, like Safari on iOS, never send one)

@@ -114,6 +114,10 @@ option:checked { background: var(--f-low); color: var(--background); }
 .menu-items button:hover:not(:disabled), .menu-items button:focus-visible { background: var(--panel-out); color: var(--f-high); outline: none; }
 .menu-items button.current::before { content: "▸ "; }
 .menu-items kbd { font: 10px/1.6 var(--mono); color: var(--f-low); }
+.menu-head { padding: .3rem .4rem 0; color: var(--f-low); font-size: 11px; }
+.menu-check { display: flex; align-items: center; gap: .4rem; padding: .2rem .4rem; cursor: pointer; white-space: nowrap; }
+.menu-check:hover { color: var(--f-high); }
+.menu-note { margin: 0; padding: .2rem .4rem; color: var(--f-low); font-size: 11px; }
 .menu-items hr, #ctxItems hr { border: 0; border-top: 1px solid var(--edge); margin: .25rem 0; }
 .menu-row { display: flex; gap: .25rem; align-items: center; padding: .2rem .4rem; }
 label.menu-row { justify-content: space-between; gap: 1rem; }

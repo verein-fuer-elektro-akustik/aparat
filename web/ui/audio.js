@@ -14,6 +14,7 @@ export class AudioEngine {
     this.inputChannels = 0; // known once the input is open
     this.mic = null;
     this.onDevice = () => {}; // the channel counts became known
+    this.held = null; // the lock that is held while audio runs
   }
 
   get running() {
@@ -24,7 +25,32 @@ export class AudioEngine {
     this.node?.port.postMessage(message);
   }
 
+  // The browser can pause a running context by itself: the page went to the
+  // background on a phone, another app took the sound card, the laptop slept.
+  // Nothing here ever pauses it, so a context that is not running gets
+  // started again.
+  wake() {
+    const state = this.ctx?.state;
+    if (state === 'suspended' || state === 'interrupted') this.ctx.resume().catch(() => {});
+  }
+
+  // A page that holds a lock is not frozen or thrown out by the browser
+  // while it sits in the background, even while the patch is silent (a synth
+  // waiting for midi makes no sound). Shared, so every tab gets it.
+  lock() {
+    if (this.held || !navigator.locks) return;
+    const held = { done: null };
+    this.held = held;
+    navigator.locks.request('aparat.audio', { mode: 'shared' }, () => new Promise((done) => {
+      // audio may have stopped before the lock was given
+      if (this.held === held) held.done = done;
+      else done();
+    })).catch(() => {});
+  }
+
   async stop() {
+    this.held?.done?.();
+    this.held = null;
     this.closeInput();
     this.node = null;
     this.channels = 0;
@@ -73,6 +99,8 @@ export class AudioEngine {
     this.ctx = ctx;
     this.node = node;
     this.channels = channels;
+    ctx.addEventListener('statechange', () => this.wake());
+    this.lock();
     this.onDevice();
   }
 

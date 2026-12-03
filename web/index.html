@@ -94,8 +94,10 @@
         <button id="keys" role="menuitem" data-keep title="a w s e d f… play notes, z and x change the octave"></button>
         <button id="midi" role="menuitem" data-keep>enable midi</button>
         <div id="midiPorts" hidden>
-          <label class="menu-row">in <select id="midiIn" aria-label="midi input"></select></label>
-          <label class="menu-row">out <select id="midiOut" aria-label="midi output"></select></label>
+          <div class="menu-head">in</div>
+          <div id="midiIn" role="group" aria-label="midi inputs"></div>
+          <div class="menu-head">out</div>
+          <div id="midiOut" role="group" aria-label="midi outputs"></div>
         </div>
       </div>
     </div>

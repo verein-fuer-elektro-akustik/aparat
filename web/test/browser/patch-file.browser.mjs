@@ -31,7 +31,13 @@ export default async ({ ev, go, ok, send, sleep }) => {
   ok(mods2 === mods + 2 && cables2 === cables + 1, `import adds two modules and their cable: ${mods}/${cables} -> ${mods2}/${cables2}`);
   ok(await ev(`[...aparat.rack.selection].map((m) => m.type).sort().join()`) === 'lfo,vca', 'the imported modules are selected');
   ok(/2 modules imported from two\.json, 1 left out/.test(await ev(`document.body.textContent`)), 'it says what came in');
-  ok(/\*/.test(await ev(`document.querySelector('header h1').textContent`)), 'the patch counts as changed');
+  // the changed mark follows the undo step, which waits for a quiet moment
+  let starred = false;
+  for (let i = 0; i < 20 && !starred; i++) {
+    starred = /\*/.test(await ev(`document.querySelector('header h1').textContent`));
+    if (!starred) await sleep(100);
+  }
+  ok(starred, 'the patch counts as changed');
 
   await pick('load');
   await sleep(400);

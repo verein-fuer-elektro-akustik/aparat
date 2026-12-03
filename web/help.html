@@ -40,7 +40,7 @@
   <h2>getting started</h2>
   <p>aparat is a modular synthesizer: sound comes from modules, and cables between their jacks decide what goes where. Nothing is fixed, any output can go to any input.</p>
   <ol>
-    <li>Press <b>start</b> in the header. Browsers only play sound after a click, so aparat stays silent until then.</li>
+    <li>Press <b>start</b> in the header. Browsers only play sound after a click, so aparat stays silent until then. Once started, it keeps playing and listening to midi while you work in another window or tab.</li>
     <li>Play the computer keyboard: the keys <kbd>a</kbd> <kbd>w</kbd> <kbd>s</kbd> <kbd>e</kbd> <kbd>d</kbd> <kbd>f</kbd> <kbd>t</kbd> <kbd>g</kbd> … play notes, <kbd>z</kbd> and <kbd>x</kbd> move an octave down and up. A midi keyboard works too, see <a href="#midi">midi</a>.</li>
     <li>Turn a knob: drag it up or down. Try <b>cutoff</b> on the vcf while a note plays.</li>
     <li>Add a module: <b>+ module</b>, or <kbd>shift</kbd>+<kbd>a</kbd> at the pointer. Type to search; the menu describes the module in focus.</li>
@@ -173,7 +173,7 @@
 <section id="midi">
   <h2>midi</h2>
   <ul>
-    <li><b>enable midi</b> in the midi menu asks the browser for midi access, then <b>in</b> and <b>out</b> choose the ports.</li>
+    <li><b>enable midi</b> in the midi menu asks the browser for midi access, then <b>in</b> and <b>out</b> list the ports: tick as many as you like. Notes and controllers from every input that is ticked reach the patch (<b>all inputs</b> also takes devices plugged in later); what the patch sends goes out on every output that is ticked. Set the devices and the modules' <b>channel</b> apart to keep them apart. The ports are kept with the patch.</li>
     <li>The midi in module turns notes into pitch, gate and velocity; the computer keyboard plays into it too. Further modules read controllers (midi cc in) and clock (midi clock in), or send notes, controllers and clock out.</li>
     <li>Midi learn: right-click a knob, choose <b>midi learn</b>, then move a controller; the knob follows it from then on. <b>forget cc …</b> in the same menu removes the link. <kbd>shift</kbd>+right-click learns without the menu, twice removes the link. The links are kept with the patch.</li>
   </ul>
